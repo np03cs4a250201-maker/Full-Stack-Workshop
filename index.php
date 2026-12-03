@@ -1,4 +1,55 @@
 
+
+<?php
+require_once 'functions.php';
+$featuredCourses = [
+    [
+        "title" => "Computer Science",
+        "description" => "Learn programming, web development and computer fundamentals.",
+        "image" => "images/pic1.jpg",
+        "alt" => "Computer and technology learning",
+        "category" => [
+            "Name" => "Technology",
+            "Level" => "Beginner",
+            "Length" => "6 weeks"
+        ]
+    ],
+    [
+        "title" => "Study Skills",
+        "description" => "Improve study habits, time management and productivity.",
+        "image" => "images/pic2.jpg",
+        "alt" => "Notebook and stationery for studying",
+        "category" => [
+            "Name" => "Academic",
+            "Level" => "Beginner",
+            "Length" => "4 weeks"
+        ]
+    ],
+    [
+        "title" => "Career Development",
+        "description" => "Develop professional skills and prepare your CV.",
+        "image" => "images/pic3.jpg",
+        "alt" => "Student working on a laptop",
+        "category" => [
+            "Name" => "Career",
+            "Level" => "Intermediate",
+            "Length" => "5 weeks"
+        ]
+    ]
+];
+$beginnerCourses = getCoursesByLevel(
+    $featuredCourses,
+    "Beginner"
+);
+
+$courseSummaries = getCourseSummaries(
+    $featuredCourses
+);
+
+$totalWeeks = getTotalWeeks(
+    $featuredCourses
+);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -45,36 +96,66 @@
                     <h2>Explore Learning Categories</h2>
                     <p>Discover subjects and improve your knowledge.</p>
                 </div>
+            </div>      
+            <div class="course-grid">
+                <?php foreach ($featuredCourses as $course): ?>
+                    <article class="course-card">
+                        <img src="<?= $course["image"] ?>"
+                             alt="<?= $course["alt"] ?>">
+
+                        <div class="card-content">
+                            <span class="category">
+                                <?= $course["category"]["Name"] ?>
+                            </span>
+
+                            <h3><?= $course["title"] ?></h3>
+
+                            <p><?= $course["description"] ?></p>
+
+                            <a href="#resources">Explore resources</a>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        </section>
+        <section class="courses-section">
+            <div class="section-heading">
+                <span class="tag">BEGINNER FRIENDLY</span>
+                <h2>Beginner Courses</h2>
             </div>
             <div class="course-grid">
-                <article class="course-card">
-                    <img src="images/pic1.jpg" alt="Computer and technology learning">
-                    <div class="card-content">
-                        <span class="category">Technology</span>
-                        <h3>Computer Science</h3>
-                        <p>Learn programming, web development, networking and computer fundamentals.</p>
-                        <a href="#resources">Explore resources</a>
-                    </div>
-                </article>
-                <article class="course-card">
-                    <img src="images/pic2.jpg" alt="Notebook and stationery for studying">
-                    <div class="card-content">
-                        <span class="category">Academic</span>
-                        <h3>Study Skills</h3>
-                        <p>Improve your study habits, time management and academic productivity.</p>
-                        <a href="#resources">Explore resources</a>
-                    </div>
-                </article>
-                <article class="course-card">
-                    <img src="images/pic3.jpg" alt="Student working on a laptop and taking notes">
-                    <div class="card-content">
-                        <span class="category">Career</span>
-                        <h3>Career Development</h3>
-                        <p>Develop professional skills, prepare your CV and explore career opportunities.</p>
-                        <a href="#resources">Explore resources</a>
-                    </div>
-                </article>
+                <?php foreach ($beginnerCourses as $course): ?>
+                    <article class="course-card">
+                        <img src="<?= $course["image"] ?>"
+                             alt="<?= $course["alt"] ?>">
+
+                        <div class="card-content">
+                            <span class="category">
+                                <?= $course["category"]["Name"] ?>
+                            </span>
+
+                            <h3><?= $course["title"] ?></h3>
+                            <p><?= $course["description"] ?></p>
+                            <a href="#resources">Explore resources</a>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
             </div>
+        </section>
+        <section class="courses-section">
+            <div class="section-heading">
+                <span class="tag">COURSE OVERVIEW</span>
+                <h2>Course at a Glance</h2>
+            </div>
+            <ul>
+                <?php foreach ($courseSummaries as $summary): ?>
+                    <li><?= $summary ?></li>
+                <?php endforeach; ?>
+            </ul>
+            <p>
+                Total study time:
+                <?= formatDuration($totalWeeks) ?>
+            </p>
         </section>
         <section class="resource-layout" id="resources">
             <div class="resource-main">
@@ -97,7 +178,7 @@
                     <div>
                         <h3>Programming Fundamentals</h3>
                         <p>Understand variables, loops, conditions and basic programming concepts.</p>
-                        <a href="https://www.w3schools.com/"target="_blank">Start Learning</a>
+                        <a href="https://www.w3schools.com/" target="_blank">Start Learning</a>
                     </div>
                 </article>
                 <article class="resource-item">
@@ -105,7 +186,7 @@
                     <div>
                         <h3>Academic Writing Guide</h3>
                         <p>Improve your research, writing and referencing skills for assignments.</p>
-                        <a href="https://owl.purdue.edu/"target="_blank">View Guide</a>
+                        <a href="https://owl.purdue.edu/" target="_blank">View Guide</a>
                     </div>
                 </article>
             </div>
@@ -184,5 +265,6 @@
         </div>
         <p class="copyright">© 2026 LearnHub. Created for educational purposes.</p>
     </footer>
+    
 </body>
 </html>
