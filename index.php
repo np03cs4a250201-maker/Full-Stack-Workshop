@@ -100,17 +100,17 @@ $totalWeeks = getTotalWeeks(
             <div class="course-grid">
                 <?php foreach ($featuredCourses as $course): ?>
                     <article class="course-card">
-                        <img src="<?= $course["image"] ?>"
-                             alt="<?= $course["alt"] ?>">
+                        <img src="<?php echo $course["image"]; ?>"
+                             alt="<?php echo $course["alt"]; ?>">
 
                         <div class="card-content">
                             <span class="category">
-                                <?= $course["category"]["Name"] ?>
+                                <?php echo $course["category"]["Name"]; ?>
                             </span>
 
-                            <h3><?= $course["title"] ?></h3>
+                            <h3><?php echo $course["title"]; ?></h3>
 
-                            <p><?= $course["description"] ?></p>
+                            <p><?php echo $course["description"]; ?></p>
 
                             <a href="#resources">Explore resources</a>
                         </div>
@@ -126,16 +126,18 @@ $totalWeeks = getTotalWeeks(
             <div class="course-grid">
                 <?php foreach ($beginnerCourses as $course): ?>
                     <article class="course-card">
-                        <img src="<?= $course["image"] ?>"
-                             alt="<?= $course["alt"] ?>">
+                        <img src="<?php echo $course["image"]; ?>"
+                             alt="<?php echo $course["alt"]; ?>">
 
                         <div class="card-content">
                             <span class="category">
-                                <?= $course["category"]["Name"] ?>
+                                <?php echo $course["category"]["Name"]; ?>
                             </span>
 
-                            <h3><?= $course["title"] ?></h3>
-                            <p><?= $course["description"] ?></p>
+                            <h3><?php echo $course["title"]; ?></h3>
+
+                            <p><?php echo $course["description"]; ?></p>
+
                             <a href="#resources">Explore resources</a>
                         </div>
                     </article>
